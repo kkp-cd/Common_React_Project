@@ -7,6 +7,7 @@ variables:
   # Update these for your environment
   ACR_NAME: myacrkrishnakiran2
   IMAGE_NAME: $(ACR_NAME).azurecr.io/myreact-app:$(Build.BuildId)
+  IMAGE_NAME2: $(ACR_NAME).azurecr.io/myreact-app:latest
   DOCKERFILE_PATH: Dockerfile
   DOCKER_SERVICE_CONNECTION: krishna-kiran-acr-sp-sc
   K8S_NAMESPACE: java
@@ -48,6 +49,7 @@ stages:
               Dockerfile: '$(DOCKERFILE_PATH)'
               tags: |
                 $(Build.BuildId)
+                latest
 
   - stage: Deploy
     displayName: 'Deploy React to app services'
@@ -71,7 +73,7 @@ stages:
               azureSubscription: React-app
               appName: myreact
               containers: |
-                $(IMAGE_NAME)
+                $(IMAGE_NAME2)
 
 
           # Deploy React
