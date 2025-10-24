@@ -60,7 +60,7 @@ stages:
 
           # Deploy Frontend
           - task: KubernetesManifest@1
-            displayName: 'Deploy Frontend to AKS'
+            displayName: 'Deploy React app to AKS'
             inputs:
               action: 'deploy'
               kubernetesServiceConnection: 'AKS-Connection-sac'
