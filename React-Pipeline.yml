@@ -1,0 +1,107 @@
+trigger: none
+#  branches:
+#    include:
+#      - Dev
+
+variables:
+  # Update these for your environment
+  ACR_NAME: myacrkrishnakiran2
+  IMAGE_NAME: myreactapp
+  DOCKERFILE_PATH: Dockerfile
+  DOCKER_SERVICE_CONNECTION: krishna-kiran-acr-sp-sc
+  K8S_NAMESPACE: java
+  DEPLOYMENT_REACT: React-Deployment-service.yaml
+  INGRESS: React-Ingress.yaml
+  AKS_SERVICE_CONNECTION: krishan-kiran-AKS2
+
+stages:
+  - stage: Build
+    displayName: Build React app and Docker image
+    jobs:
+      - job: Build
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '18.x'
+            displayName: 'Install Node.js'
+
+          - script: |
+              npm ci
+              npm run build
+            displayName: 'Build React app'
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish React build Artifact'
+            inputs:
+              PathtoPublish: 'build'
+              ArtifactName: 'react-drop'
+              publishLocation: 'Container'
+
+          - task: Docker@2
+            displayName: 'Build and push Docker image'
+            inputs:
+              containerRegistry: '$(DOCKER_SERVICE_CONNECTION)'
+              repository: '$(IMAGE_NAME)'
+              command: 'buildAndPush'
+              Dockerfile: '$(DOCKERFILE_PATH)'
+              tags: |
+                $(Build.BuildId)
+
+- stage: Deploy
+  displayName: 'Deploy React to AKS'
+  dependsOn: Build
+  jobs:
+    - job: DeployToAKS
+      pool:
+        name: Azure_Project_VM
+      steps:
+        - checkout: self
+
+        # Replace react image in manifest
+        - script: |
+            sed -i "s|image:.*|image: $(IMAGE_NAME)|" $(DEPLOYMENT_REACT)
+          displayName: 'Update React Image Tag'
+
+        # Deploy React
+        - task: KubernetesManifest@1
+          displayName: 'Deploy React to AKS'
+          inputs:
+            action: 'deploy'
+            kubernetesServiceConnection: '$(AKS_SERVICE_CONNECTION)'
+            namespace: '$(K8S_NAMESPACE)'
+            manifests: '$(DEPLOYMENT_REACT)'
+
+
+
+        # Ingress Deployment (must be last)
+        - task: KubernetesManifest@1
+          displayName: 'Deploy Ingress'
+          inputs:
+            action: 'deploy'
+            kubernetesServiceConnection: '$(AKS_SERVICE_CONNECTION)'
+            namespace: '$(K8S_NAMESPACE)'
+            manifests: '$(INGRESS)'
+          
+
+
+  - stage: Deploy
+    displayName: Deploy to AKS
+    dependsOn: Build
+    jobs:
+      - job: Deploy
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: Kubernetes@1
+            displayName: 'Set image in deployment'
+            inputs:
+              connectionType: 'Azure Resource Manager'
+              azureSubscription: '<YOUR_AZURE_SUBSCRIPTION>'
+              azureResourceGroup: '<YOUR_AKS_RESOURCE_GROUP>'
+              kubernetesCluster: '<YOUR_AKS_CLUSTER_NAME>'
+              command: 'set image'
+              arguments: |
+                deployment/$(K8S_DEPLOYMENT_NAME) $(IMAGE_NAME)=$(ACR_NAME).azurecr.io/$(IMAGE_NAME):$(Build.BuildId)
+              namespace: $(K8S_NAMESPACE)
