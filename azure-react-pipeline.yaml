@@ -7,19 +7,23 @@ pool:
 variables:
   ReactImageName: React-Proj
 
-steps:
-- task: NodeTool@0
-  inputs:
-    versionSpec: '20.x'
-  displayName: 'Install Node.js'
 
-- script: |
-    npm install
-    npm run build
-  displayName: 'npm install and build'
+stages:
+  - stage: Build
+    displayName: 'Build Scan and Publish Artifacts'
+    jobs:
+      - job: BuildJob
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: 'Install Node.js'
+          - script: |
+              npm install
+              npm run build
+            displayName: 'npm install and build'
 
 # Stage 2: Build & Push Docker Image
-
   - stage: Containerize
     displayName: 'Build and Push Docker Image'
     dependsOn: Build
