@@ -54,7 +54,7 @@ stages:
           # Replace placeholders in YAMLs
           - script: |
               echo "Updating image tags in Kubernetes manifests..."
-              sed -i "s|latest|$(Build.BuildId)|g" k8s/frontend-deployment.yaml
+              sed -i "s|latest|$(Build.BuildId)|g" k8s_yaml/react-deployment.yaml
               echo "YAML update complete."
             displayName: 'Inject image tag into manifests'
 
@@ -65,7 +65,7 @@ stages:
               action: 'deploy'
               kubernetesServiceConnection: 'AKS-Connection-sac'
               namespace: 'default'
-              manifests: 'k8s/frontend-deployment.yaml'
+              manifests: 'k8s_yaml/react-deployment.yaml'
 
           - task: KubernetesManifest@1
             displayName: 'Deploy Ingress to AKS'
@@ -73,4 +73,4 @@ stages:
               action: 'deploy'
               kubernetesServiceConnection: 'AKS-Connection-sac'
               namespace: 'default'
-              manifests: 'k8s/ingress.yaml'
+              manifests: 'k8s_yaml/react-ingress.yaml'
