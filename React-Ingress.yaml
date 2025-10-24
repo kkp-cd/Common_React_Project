@@ -1,18 +1,19 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: react-ingress
-  namespace: default
+  name: java-app-ingress
+  namespace: java
   annotations:
-    kubernetes.io/ingress.class: nginx
+    kubernetes.io/ingress.class: "nginx"
 spec:
+  ingressClassName: nginx
   rules:
     - http:
         paths:
-          - path: /
+          - path: /react
             pathType: Prefix
             backend:
               service:
                 name: react-service
                 port:
-                  number: 80
+                  number: 3000
