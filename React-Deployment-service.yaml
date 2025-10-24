@@ -34,7 +34,7 @@ metadata:
   name: react-service
   namespace: java
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   selector:
     app: react-app
   ports:
