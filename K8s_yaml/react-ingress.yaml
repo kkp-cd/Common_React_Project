@@ -11,7 +11,7 @@ spec:
     #- host: "" # Change to your DNS name
     - http:
         paths:
-          - path: /
+          - path: /react
             pathType: Prefix
             backend:
               service:
