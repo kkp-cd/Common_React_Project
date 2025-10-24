@@ -40,3 +40,37 @@ stages:
               Dockerfile: 'Dockerfile'
               tags: |
                 $(Build.BuildId)
+
+# Stage 3: Deploy to AKS with Ingress
+
+  - stage: Deploy
+    displayName: 'Deploy to AKS with Ingress'
+    dependsOn: Containerize
+    jobs:
+      - job: DeployToAKS
+        displayName: "Deploy Kubernetes manifests to AKS"
+        steps:
+          - checkout: none
+          # Replace placeholders in YAMLs
+          - script: |
+              echo "Updating image tags in Kubernetes manifests..."
+              sed -i "s|latest|$(Build.BuildId)|g" k8s/frontend-deployment.yaml
+              echo "YAML update complete."
+            displayName: 'Inject image tag into manifests'
+
+          # Deploy Frontend
+          - task: KubernetesManifest@1
+            displayName: 'Deploy Frontend to AKS'
+            inputs:
+              action: 'deploy'
+              kubernetesServiceConnection: 'AKS-Connection-sac'
+              namespace: 'default'
+              manifests: 'k8s/frontend-deployment.yaml'
+
+          - task: KubernetesManifest@1
+            displayName: 'Deploy Ingress to AKS'
+            inputs:
+              action: 'deploy'
+              kubernetesServiceConnection: 'AKS-Connection-sac'
+              namespace: 'default'
+              manifests: 'k8s/ingress.yaml'
