@@ -76,10 +76,10 @@ stages:
 
 
           # Ingress Deployment (must be last)
-          - task: KubernetesManifest@1
-            displayName: 'Deploy Ingress'
-            inputs:
-              action: 'deploy'
-              kubernetesServiceConnection: '$(AKS_SERVICE_CONNECTION)'
-              namespace: '$(K8S_NAMESPACE)'
-              manifests: '$(INGRESS)'
+          #- task: KubernetesManifest@1
+          #  displayName: 'Deploy Ingress'
+          # inputs:
+          #   action: 'deploy'
+          #  kubernetesServiceConnection: '$(AKS_SERVICE_CONNECTION)'
+          # namespace: '$(K8S_NAMESPACE)'
+          #    manifests: '$(INGRESS)'
