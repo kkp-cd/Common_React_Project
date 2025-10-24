@@ -43,7 +43,7 @@ stages:
             displayName: 'Build and push Docker image'
             inputs:
               containerRegistry: '$(DOCKER_SERVICE_CONNECTION)'
-              repository: 'react-app'
+              repository: 'myreact-app'
               command: 'buildAndPush'
               Dockerfile: '$(DOCKERFILE_PATH)'
               tags: |
