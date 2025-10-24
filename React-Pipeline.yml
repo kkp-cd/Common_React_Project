@@ -6,7 +6,7 @@ trigger: none
 variables:
   # Update these for your environment
   ACR_NAME: myacrkrishnakiran2
-  IMAGE_NAME: $(ACR_NAME).azurecr.io/react:$(Build.BuildId)
+  IMAGE_NAME: $(ACR_NAME).azurecr.io/react-app:$(Build.BuildId)
   DOCKERFILE_PATH: Dockerfile
   DOCKER_SERVICE_CONNECTION: krishna-kiran-acr-sp-sc
   K8S_NAMESPACE: java
@@ -43,7 +43,7 @@ stages:
             displayName: 'Build and push Docker image'
             inputs:
               containerRegistry: '$(DOCKER_SERVICE_CONNECTION)'
-              repository: 'react'
+              repository: 'react-app'
               command: 'buildAndPush'
               Dockerfile: '$(DOCKERFILE_PATH)'
               tags: |
