@@ -67,10 +67,10 @@ stages:
               namespace: 'default'
               manifests: 'K8s_yaml/react-deployment.yaml'
 
-          - task: KubernetesManifest@1
-            displayName: 'Deploy Ingress to AKS'
-            inputs:
-              action: 'deploy'
-              kubernetesServiceConnection: 'AKS-Connection-sac'
-              namespace: 'default'
-              manifests: 'K8s_yaml/react-ingress.yaml'
+          # - task: KubernetesManifest@1
+          #   displayName: 'Deploy Ingress to AKS'
+          #   inputs:
+          #     action: 'deploy'
+          #     kubernetesServiceConnection: 'AKS-Connection-sac'
+          #     namespace: 'default'
+          #     manifests: 'K8s_yaml/react-ingress.yaml'
