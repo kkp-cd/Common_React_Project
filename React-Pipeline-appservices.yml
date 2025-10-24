@@ -69,7 +69,7 @@ stages:
             displayName: Deploy Docker Image to App Service
             inputs:
               azureSubscription: React-app
-              appName: reactapp
+              appName: myreact
               containers: |
                 $(IMAGE_NAME)
 
