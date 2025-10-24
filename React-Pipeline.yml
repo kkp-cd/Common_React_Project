@@ -20,7 +20,7 @@ stages:
     jobs:
       - job: Build
         pool:
-          vmImage: ubuntu-latest
+          name: Azure_Project_VM
         steps:
           - task: NodeTool@0
             inputs:
@@ -28,7 +28,7 @@ stages:
             displayName: 'Install Node.js'
 
           - script: |
-              npm ci
+              npm install
               npm run build
             displayName: 'Build React app'
 
