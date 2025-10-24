@@ -55,7 +55,7 @@ stages:
     displayName: 'Deploy React to app services'
     dependsOn: Build
     jobs:
-      - job: DeployToAKS
+      - job: DeployToAPPservices
         pool:
           name: Azure_Project_VM
         steps:
