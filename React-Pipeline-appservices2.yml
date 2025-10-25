@@ -69,7 +69,7 @@ stages:
     jobs:
     - job: Deploy
       pool:
-        vmImage: 'ubuntu-latest'
+        name: Azure_Project_VM
       steps:
       # 6 Azure CLI task to deploy container
       - task: AzureCLI@2
