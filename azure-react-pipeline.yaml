@@ -22,7 +22,7 @@ stages:
         # Prepare SonarCloud analysis
         - task: SonarCloudPrepare@2
           inputs:
-            SonarCloud: 'Sonar-Cloud-Sac'                     # from Azure DevOps service connections
+            SonarCloud: 'Sonar-Cloud-Sac'                  # from Azure DevOps service connections
             organization: 'krishna-b11'                       # Organization key from SonarCloud
             scannerMode: 'CLI'                              
             projectKey: 'Krishna-B11_React-project'           # Project key from SonarCloud project settings
