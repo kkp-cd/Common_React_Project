@@ -69,10 +69,10 @@ stages:
                 -Dsonar.projectKey=$(SONAR_PROJECT_KEY) \
                 -Dsonar.projectName=$(SONAR_PROJECT_NAME) \
                 -Dsonar.sources=. \
-                -Dsonar.java.binaries=. \
+                #-Dsonar.java.binaries=. \
                 -Dsonar.host.url=$(SONARQUBE_HOST_URL) \
                 -Dsonar.login=$(SONARQUBE_TOKEN) \
-                -Dsonar.branch.name=   # this line disables branch analysis
+                #-Dsonar.branch.name=   # this line disables branch analysis
             displayName: 'Download, Install, and Run SonarScanner CLI on Ubuntu'
 
           - task: SonarQubePublish@7
