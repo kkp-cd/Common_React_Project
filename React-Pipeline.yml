@@ -38,14 +38,14 @@ stages:
               npm run build
             displayName: 'Build React app'
 
-          - task: SonarQubePrepare@7
-            inputs:
-              SonarQube: 'Sonar-AZD'
-              scannerMode: 'Other'
-              configMode: 'manual'
-              cliProjectKey: '$(SONAR_PROJECT_KEY)'
-              cliProjectName: '$(SONAR_PROJECT_NAME)'
-              cliSources: '.'
+          #- task: SonarQubePrepare@7
+          #  inputs:
+          #    SonarQube: 'Sonar-AZD'
+          #    scannerMode: 'Other'
+          #    configMode: 'manual'
+          #    cliProjectKey: '$(SONAR_PROJECT_KEY)'
+          #    cliProjectName: '$(SONAR_PROJECT_NAME)'
+          #    cliSources: '.'
 
         # --- DOWNLOAD, INSTALL, AND RUN SONARSCANNER CLI ON UBUNTU ---
           - script: |
@@ -70,7 +70,7 @@ stages:
                 -Dsonar.projectBaseDir=$(System.DefaultWorkingDirectory) \
                 -Dsonar.host.url=$(SONARQUBE_HOST_URL) \
                 -Dsonar.login=$(SONARQUBE_TOKEN)
-
+                
             displayName: 'Download, Install, and Run SonarScanner CLI on Ubuntu'
 
           - task: SonarQubePublish@7
