@@ -12,7 +12,7 @@ stages:
 
 # Stage 1: Build and test with SonrQube Cloud
 
-  - stage: 'Build and test with SonrQube Cloud'
+  - stage: Build
     displayName: 'Build Scan and Publish Artifacts'
     jobs:
       - job: BuildJob
