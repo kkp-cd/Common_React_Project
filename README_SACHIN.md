@@ -38,5 +38,32 @@ This enables the $(System.AccessToken) variable for use in your script.
 
 This securely authenticates npm publish to Azure Artifacts using the pipeline’s identity.
 
+Step3:-
+
+✅ How to Enable OAuth Token in YAML Pipeline
+🔧 Step 1: Use checkout with persistCredentials
+Add this at the beginning of your job or step:
+- checkout: self
+  persistCredentials: true
+
+
+This makes $(System.AccessToken) available to your script.
+
+🔧 Step 2: Use the token in your script
+- script: |
+    npm install
+    npm run build
+    npm version 1.0.$(Build.BuildId) --no-git-tag-version
+    npm publish
+  env:
+    NODE_AUTH_TOKEN: $(System.AccessToken)
+
+
+
+🧠 Why This Works
+- persistCredentials: true tells Azure DevOps to inject the OAuth token into the pipeline agent
+- NODE_AUTH_TOKEN passes that token to npm for secure authentication with Azure Artifacts
+- No need to manually configure .npmrc with a PAT
+
 
 
