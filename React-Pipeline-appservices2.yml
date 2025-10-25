@@ -1,0 +1,91 @@
+trigger: none
+#  branches:
+#    include:
+#      - Dev
+
+variables:
+  # Update these for your environment
+  ACR_NAME: myacrkrishnakiran2
+  IMAGE_NAME: $(ACR_NAME).azurecr.io/myreact-app
+  IMAGE_NAME2: $(ACR_NAME).azurecr.io/myreact-app:latest
+  $IMAGE_TAG: $(Build.BuildId)
+  DOCKERFILE_PATH: Dockerfile
+  DOCKER_SERVICE_CONNECTION: krishna-kiran-acr-sp-sc
+  K8S_NAMESPACE: java
+  DEPLOYMENT_REACT: React-Deployment-service.yaml
+  INGRESS: React-Ingress.yaml
+  AKS_SERVICE_CONNECTION: krishan-kiran-AKS2
+  APP_SERVICE_NAME: myreact
+  RESOURCE_GROUP: React-app-kiran
+
+stages:
+  - stage: Build
+    displayName: Build React app and Docker image
+    jobs:
+      - job: Build
+        pool:
+          name: Azure_Project_VM
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '18.x'
+            displayName: 'Install Node.js'
+
+          - script: |
+              npm install
+              npm run build
+            displayName: 'Build React app'
+
+          - task: UniversalPackages@0
+            inputs:
+              command: 'publish'
+              publishDirectory: 'build'      # Your React build folder
+              feedsToUsePublish: 'internal'
+              vstsFeedPublish: 'React_Krishna_Kiran'
+              packageName: 'my-react-app-build'
+              packageVersion: '$(Build.BuildId)'
+              publishDescription: 'React build snapshot'
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish React build Artifact'
+            inputs:
+              PathtoPublish: 'build'
+              ArtifactName: 'myreact-drop'
+              publishLocation: 'Container'
+
+          - task: Docker@2
+            displayName: 'Build and push Docker image'
+            inputs:
+              containerRegistry: '$(DOCKER_SERVICE_CONNECTION)'
+              repository: 'myreact-app'
+              command: 'buildAndPush'
+              Dockerfile: '$(DOCKERFILE_PATH)'
+              tags: $(Build.BuildId)
+
+ 
+- stage: Deploy
+  displayName: Deploy to Azure App Service
+  dependsOn: Build
+  jobs:
+  - job: Deploy
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    # 6 Azure CLI task to deploy container
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: 'React-app' # replace with your service connection
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          echo "Deploying image $(IMAGE_NAME):$(IMAGE_TAG) to App Service $(APP_SERVICE_NAME)"
+
+          az webapp config container set \
+            --name $(APP_SERVICE_NAME) \
+            --resource-group $(RESOURCE_GROUP) \
+            --docker-custom-image-name $(IMAGE_NAME):$(IMAGE_TAG) \
+            --docker-registry-server-url https://$(ACR_NAME).azurecr.io \
+            --docker-registry-server-user $(ACR_NAME) \
+            --docker-registry-server-password $(ACR_PASSWORD)
+          
+          az webapp restart --name $(APP_SERVICE_NAME) --resource-group $(RESOURCE_GROUP)
