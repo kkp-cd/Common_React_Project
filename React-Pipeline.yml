@@ -73,12 +73,6 @@ stages:
                 
             displayName: 'Download, Install, and Run SonarScanner CLI on Ubuntu'
 
-          - task: SonarQubePublish@7
-            inputs:
-              pollingTimeoutSec: '300'
-            displayName: 'Publish SonarQube Results'
-
-
           - task: PublishBuildArtifacts@1
             displayName: 'Publish React build Artifact'
             inputs:
