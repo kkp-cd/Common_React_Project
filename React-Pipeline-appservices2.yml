@@ -17,6 +17,7 @@ variables:
   AKS_SERVICE_CONNECTION: krishan-kiran-AKS2
   APP_SERVICE_NAME: myreact
   RESOURCE_GROUP: React-app-kiran
+  ACR_PASSWORD: dPLUYGW1d1iQQUsRiWenS9YCAphbQ7h7pejR6sxtWq+ACRAO9sAX
 
 stages:
   - stage: Build
@@ -97,7 +98,7 @@ stages:
               --resource-group $(RESOURCE_GROUP) \
               --docker-custom-image-name $(IMAGE_NAME):$(IMAGE_TAG) \
               --docker-registry-server-url https://$(ACR_NAME).azurecr.io \
-              --docker-registry-server-user $(ACR_NAME) \
+              --docker-registry-server-user myacrkrishnakiran2 \
               --docker-registry-server-password $(ACR_PASSWORD)
           
             az webapp restart --name $(APP_SERVICE_NAME) --resource-group $(RESOURCE_GROUP)
