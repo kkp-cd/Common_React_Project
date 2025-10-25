@@ -27,7 +27,8 @@ stages:
             scannerMode: 'CLI'
             configMode: 'manual'                   
             projectKey: 'Krishna-B11_React-project'    # Project key from SonarCloud project settings
-            projectName: 'React project'               # e.g. 'My Web App' I took from SonarQube as project already created there
+            projectName: 'React project'            # e.g. 'My Web App' I took from SonarQube as project already created there
+            projectVersion: 1.0
 
         # Install npm dependencies
         - task: NodeTool@0
@@ -41,10 +42,10 @@ stages:
             npm run build
           displayName: 'Build Project'
         
-        - script: |
-            npm install -g sonar-scanner
-            sonar-scanner
-          displayName: 'Run SonarScanner CLI'
+        # - script: |
+        #     npm install -g sonar-scanner
+        #     sonar-scanner
+        #   displayName: 'Run SonarScanner CLI'
 
         # Run SonarCloud analysis
         - task: SonarCloudAnalyze@2
