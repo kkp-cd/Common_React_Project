@@ -30,11 +30,11 @@ stages:
             cliProjectName: 'React project'            # e.g. 'My Web App' I took from SonarQube as project already created there
             cliProjectVersion: 1.0
 
-        # # Install npm dependencies
-        # - task: NodeTool@0
-        #   inputs:
-        #     versionSpec: '18.x'                        # or 20.x depending on your project
-        #   displayName: 'Use Node.js'
+        # Install npm dependencies
+        - task: NodeTool@0
+          inputs:
+            versionSpec: '18.x'                        # or 20.x depending on your project
+          displayName: 'Use Node.js'
 
         # Run your build and tests
         - script: |
