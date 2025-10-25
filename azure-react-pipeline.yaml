@@ -26,9 +26,9 @@ stages:
             organization: 'krishna-b11'                # Organization key from SonarCloud
             scannerMode: 'CLI'
             configMode: 'manual'                   
-            projectKey: 'Krishna-B11_React-project'    # Project key from SonarCloud project settings
-            projectName: 'React project'            # e.g. 'My Web App' I took from SonarQube as project already created there
-            projectVersion: 1.0
+            cliProjectKey: 'Krishna-B11_React-project'    # Project key from SonarCloud project settings
+            cliProjectName: 'React project'            # e.g. 'My Web App' I took from SonarQube as project already created there
+            cliProjectVersion: 1.0
 
         # Install npm dependencies
         - task: NodeTool@0
