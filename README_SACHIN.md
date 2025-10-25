@@ -91,6 +91,17 @@ To:
 This scopes your package to match your Azure Artifacts feed. The rest of your package.json is great and doesn’t need changes.
 
 
+🔐 .npmrc — Scoped Registry
+@Krishna-B11:registry=https://pkgs.dev.azure.com/Krishna-B11/_packaging/Krishna-B11/npm/registry/
+always-auth=true
+
+🔐 This ensures npm uses the correct feed and accepts NODE_AUTH_TOKEN for authentication.
+
+
+
+
+
+
 
 
 
