@@ -36,7 +36,7 @@ stages:
               npm version 1.0.$(Build.BuildId) --no-git-tag-version
 
               echo "Publishing to Azure Artifacts..."
-          #npm publish
+              #npm publish
               npm publish --registry=https://pkgs.dev.azure.com/Krishna-B11/_packaging/Krishna-B11/npm/registry/
             displayName: 'Install, Build, Version, and Publish'
             env:
