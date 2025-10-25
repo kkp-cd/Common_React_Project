@@ -62,18 +62,15 @@ stages:
           - checkout: self
 
           # Replace react image in manifest
-          - script: |
-              sed -i "s|image:.*|image: $(IMAGE_NAME)|" $(DEPLOYMENT_REACT)
-            displayName: 'Update React Image Tag'
-
+          - script: echo "Deploying image $(IMAGE_NAME2)"
+            displayName: "Debug: Show image name"
 
           - task: AzureWebAppContainer@1
             displayName: Deploy Docker Image to App Service
             inputs:
               azureSubscription: React-app
               appName: myreact
-              containers: |
-                $(IMAGE_NAME2)
+              containers: $(IMAGE_NAME2)
 
 
           # Deploy React
