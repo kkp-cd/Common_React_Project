@@ -36,6 +36,18 @@ stages:
               npm run build
             displayName: 'Build React app'
 
+
+          - task: npmAuthenticate@0
+            inputs:
+              workingFile: .npmrc
+            displayName: 'Authenticate to Azure Artifacts'
+
+          - script: |
+              npm publish --registry=https://pkgs.dev.azure.com/Krishna-B11/Java_React_Krishna/_packaging/React_Krishna_Kiran/npm/registry/
+            displayName: 'Publish to Azure Artifacts'
+
+
+
         #  - task: UniversalPackages@0
         #    inputs:
         #      command: 'publish'
