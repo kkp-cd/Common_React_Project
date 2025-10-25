@@ -17,7 +17,8 @@ stages:
     jobs:
       - job: BuildJob
         steps:
-
+        - checkout: self
+          fetchDepth: 0
         # Prepare SonarCloud analysis
         - task: SonarCloudPrepare@2
           inputs:
