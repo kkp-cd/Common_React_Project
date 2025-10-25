@@ -33,16 +33,6 @@ stages:
               npm run build
             displayName: 'Build React app'
 
-          - task: UniversalPackages@0
-            inputs:
-              command: 'publish'
-              publishDirectory: 'build'      # Your React build folder
-              feedsToUsePublish: 'internal'
-              vstsFeedPublish: 'React_Krishna_Kiran'
-              packageName: 'my-react-app-build'
-              packageVersion: '$(Build.BuildId)'
-              publishDescription: 'React build snapshot'
-
           - task: PublishBuildArtifacts@1
             displayName: 'Publish React build Artifact'
             inputs:
@@ -71,26 +61,14 @@ stages:
         steps:
           - checkout: self
 
-          # Replace react image in manifest
-          - script: echo "Deploying image $(IMAGE_NAME2)"
-            displayName: "Debug: Show image name"
-
-          - task: AzureWebAppContainer@1
-            displayName: Deploy Docker Image to App Service
-            inputs:
-              azureSubscription: React-app
-              appName: myreact
-              containers: $(IMAGE_NAME2)
-
-
           # Deploy React
-          #- task: KubernetesManifest@1
-          #  displayName: 'Deploy React to AKS'
-          #  inputs:
-          #    action: 'deploy'
-          #    kubernetesServiceConnection: '$(AKS_SERVICE_CONNECTION)'
-          #    namespace: '$(K8S_NAMESPACE)'
-          #    manifests: '$(DEPLOYMENT_REACT)'
+          - task: KubernetesManifest@1
+            displayName: 'Deploy React to AKS'
+            inputs:
+              action: 'deploy'
+              kubernetesServiceConnection: '$(AKS_SERVICE_CONNECTION)'
+              namespace: '$(K8S_NAMESPACE)'
+              manifests: '$(DEPLOYMENT_REACT)'
 
 
 
