@@ -1,3 +1,17 @@
+#Azure Artifact Feed setup
+
+Step1:-
+
+Add a .npmrc to your project, in the same directory as your package.json
+
+registry=https://pkgs.dev.azure.com/Krishna-B11/_packaging/Krishna-B11/npm/registry/ 
+                        
+always-auth=true
+
+
+
+Step2:-
+
 🔐 What is $(System.AccessToken)?
 - It’s a built-in variable in Azure DevOps pipelines.
 - It represents a temporary OAuth token scoped to the pipeline run.
