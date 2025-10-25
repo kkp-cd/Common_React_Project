@@ -1,0 +1,28 @@
+🔐 What is $(System.AccessToken)?
+- It’s a built-in variable in Azure DevOps pipelines.
+- It represents a temporary OAuth token scoped to the pipeline run.
+- You can use it to authenticate securely with Azure services (like Artifacts, Repos, etc.).
+
+🛠️ How to Enable It in Your Pipeline
+To make $(System.AccessToken) available to your script:
+✅ Step-by-step:
+- Go to your pipeline YAML or classic editor
+- Click on the Agent job (usually named Job or Build)
+- Scroll to Additional options
+- ✅ Check the box: “Allow scripts to access the OAuth token”
+This enables the $(System.AccessToken) variable for use in your script.
+
+📦 Example Usage in Your Pipeline
+- script: |
+    npm install
+    npm run build
+    npm version 1.0.$(Build.BuildId) --no-git-tag-version
+    npm publish
+  env:
+    NODE_AUTH_TOKEN: $(System.AccessToken)
+
+
+This securely authenticates npm publish to Azure Artifacts using the pipeline’s identity.
+
+
+
