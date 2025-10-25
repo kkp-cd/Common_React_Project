@@ -65,6 +65,7 @@ This makes $(System.AccessToken) available to your script.
 - NODE_AUTH_TOKEN passes that token to npm for secure authentication with Azure Artifacts
 - No need to manually configure .npmrc with a PAT
 
+----------- -------
 
 🔧 Fix: Grant Publish Permissions to Your Pipeline
 ✅ Step-by-step:
@@ -77,5 +78,20 @@ Contributor
 - or
 Collaborator
 This gives your pipeline permission to publish packages to the feed.
+
+----- -----
+
+✅ Update This Line in Your package.json
+Change:
+"name": "redux",
+
+To:
+"name": "@Krishna-B11/redux",
+
+This scopes your package to match your Azure Artifacts feed. The rest of your package.json is great and doesn’t need changes.
+
+
+
+
 
 
