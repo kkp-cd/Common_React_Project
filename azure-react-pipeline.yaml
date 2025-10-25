@@ -15,8 +15,8 @@ stages:
       - job: BuildJob
         steps:
           # Enable OAuth token for secure npm publish
-          - checkout: self
-            persistCredentials: true
+          # - checkout: self
+          #   persistCredentials: true
           
           # npm build and publish with version
           - task: NodeTool@0
@@ -52,6 +52,18 @@ stages:
           #   displayName: 'npm install and build'
 
 # Stage 2: Build & Push Docker Image
+  - stage: Build
+    displayName: 'Build Scan and Publish Artifacts'
+    jobs:
+      - job: BuildJob
+        steps:
+
+
+
+
+
+
+# Stage 3: Build & Push Docker Image
   - stage: Containerize
     displayName: 'Build and Push Docker Image'
     dependsOn: Build
