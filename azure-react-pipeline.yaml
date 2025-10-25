@@ -1,12 +1,14 @@
 trigger: none
-#- master
+#- main
 
 pool:
   name: Azure_Project_VM
 
 variables:
+  SonarOrganization: krishna-b11
+  SonarProjectKey: Krishna-B11_React-project
+  SonarProjectName: React project
   ReactImageName: React-Proj
-
 
 stages:
 
@@ -23,11 +25,11 @@ stages:
         - task: SonarCloudPrepare@2
           inputs:
             SonarCloud: 'Sonar-Cloud-Sac'              # from Azure DevOps service connections
-            organization: 'krishna-b11'                # Organization key from SonarCloud
+            organization: '$(SonarOrganization)'                # Organization key from SonarCloud
             scannerMode: 'CLI'
             configMode: 'manual'                   
-            cliProjectKey: 'Krishna-B11_React-project'    # Project key from SonarCloud project settings
-            cliProjectName: 'React project'            # e.g. 'My Web App' I took from SonarQube as project already created there
+            cliProjectKey: '$(SonarProjectKey)'    # Project key from SonarCloud project settings
+            cliProjectName: '$(SonarProjectName)'            # e.g. 'My Web App' I took from SonarQube as project already created there
             cliProjectVersion: 1.0
 
         # Install npm dependencies
