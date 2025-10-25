@@ -63,17 +63,14 @@ stages:
               SCANNER_DIR=$(find "$INSTALL_PATH" -type d -name "sonar-scanner-*")
               export PATH="$SCANNER_DIR/bin:$PATH"
 
-              # echo "SonarScanner path: $SCANNER_DIR/bin"
-              # Prevent branch analysis (Community Edition doesn’t support sonar.branch.name)
-              sonar-scanner -Dsonar.projectKey=$(SONAR_PROJECT_KEY) -Dsonar.projectName="$(SONAR_PROJECT_NAME)" -Dsonar.sources=. -Dsonar.host.url=$(SONARQUBE_HOST_URL) -Dsonar.login=$(SONARQUBE_TOKEN)
-              #sonar-scanner \
-              #  -Dsonar.projectKey=$(SONAR_PROJECT_KEY) \
-              #  -Dsonar.projectName=$(SONAR_PROJECT_NAME) \
-              #  -Dsonar.sources=. \
-                #-Dsonar.java.binaries=. \
-              #  -Dsonar.host.url=$(SONARQUBE_HOST_URL) \
-              #  -Dsonar.login=$(SONARQUBE_TOKEN) \
-                #-Dsonar.branch.name=   # this line disables branch analysis
+              sonar-scanner \
+                -Dsonar.projectKey=$(SONAR_PROJECT_KEY) \
+                -Dsonar.projectName="$(SONAR_PROJECT_NAME)" \
+                -Dsonar.sources=. \
+                -Dsonar.projectBaseDir=$(System.DefaultWorkingDirectory) \
+                -Dsonar.host.url=$(SONARQUBE_HOST_URL) \
+                -Dsonar.login=$(SONARQUBE_TOKEN)
+
             displayName: 'Download, Install, and Run SonarScanner CLI on Ubuntu'
 
           - task: SonarQubePublish@7
