@@ -33,6 +33,16 @@ stages:
               npm run build
             displayName: 'Build React app'
 
+          - task: UniversalPackages@0
+            inputs:
+              command: 'publish'
+              publishDirectory: 'build'      # Your React build folder
+              feedsToUsePublish: 'internal'
+              vstsFeedPublish: 'React_Krishna_Kiran'
+              packageName: 'my-react-app-build'
+              packageVersion: '$(Build.BuildId)'
+              publishDescription: 'React build snapshot'
+
           - task: PublishBuildArtifacts@1
             displayName: 'Publish React build Artifact'
             inputs:
