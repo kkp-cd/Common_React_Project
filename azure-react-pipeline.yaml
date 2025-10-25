@@ -22,16 +22,17 @@ stages:
         # Prepare SonarCloud analysis
         - task: SonarCloudPrepare@2
           inputs:
-            SonarCloud: 'Sonar-Cloud-Sac'                  # from Azure DevOps service connections
-            organization: 'krishna-b11'                       # Organization key from SonarCloud
-            scannerMode: 'CLI'                              
-            projectKey: 'Krishna-B11_React-project'           # Project key from SonarCloud project settings
-            projectName: 'React project'                      # e.g. 'My Web App' I took from SonarQube as project already created there
+            SonarCloud: 'Sonar-Cloud-Sac'              # from Azure DevOps service connections
+            organization: 'krishna-b11'                # Organization key from SonarCloud
+            scannerMode: 'CLI'
+            configMode: 'manual'                   
+            projectKey: 'Krishna-B11_React-project'    # Project key from SonarCloud project settings
+            projectName: 'React project'               # e.g. 'My Web App' I took from SonarQube as project already created there
 
         # Install npm dependencies
         - task: NodeTool@0
           inputs:
-            versionSpec: '18.x'                               # or 20.x depending on your project
+            versionSpec: '18.x'                        # or 20.x depending on your project
           displayName: 'Use Node.js'
 
         # Run your build and tests
