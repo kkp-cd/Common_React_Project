@@ -66,4 +66,16 @@ This makes $(System.AccessToken) available to your script.
 - No need to manually configure .npmrc with a PAT
 
 
+🔧 Fix: Grant Publish Permissions to Your Pipeline
+✅ Step-by-step:
+- Go to Azure DevOps > Artifacts > Your Feed > Feed Settings > Permissions
+- Click “Add users/groups”
+- Search for:
+Project Build Service (Krishna-BT1)
+- Assign the role:
+Contributor
+- or
+Collaborator
+This gives your pipeline permission to publish packages to the feed.
+
 
