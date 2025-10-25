@@ -24,7 +24,7 @@ stages:
           inputs:
             SonarCloud: 'Sonar-Cloud-Sac'                     # from Azure DevOps service connections
             organization: 'krishna-b11'                       # Organization key from SonarCloud
-            scannerMode: 'Other'                              
+            scannerMode: 'CLI'                              
             projectKey: 'Krishna-B11_React-project'           # Project key from SonarCloud project settings
             projectName: 'React project'                      # e.g. 'My Web App' I took from SonarQube as project already created there
 
@@ -39,6 +39,11 @@ stages:
             npm install
             npm run build
           displayName: 'Build Project'
+        
+        - script: |
+            npm install -g sonar-scanner
+            sonar-scanner
+          displayName: 'Run SonarScanner CLI'
 
         # Run SonarCloud analysis
         - task: SonarCloudAnalyze@2
