@@ -26,7 +26,7 @@ const Header = () => {
                         <div className="topbar">
                             <div className="topbar-col">
                                 <a href="tel:+91 76192 21922">
-                                    <i className="fa fa-phone" aria-hidden="true"></i>+91 76192 21922
+                                    <i className="fa fa-phone" aria-hidden="true"></i>+91 123456
                                 </a>
                             </div>
                             <div className="topbar-col">
