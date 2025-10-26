@@ -55,11 +55,11 @@ stages:
           displayName: 'Publish SonarCloud results'
 
         - task: PublishBuildArtifacts@1
-           inputs:
-             PathtoPublish: 'build'
-             ArtifactName: 'React-drop'
-             publishLocation: 'Container'
-           displayName: 'Publish React Artifact'
+          inputs:
+            PathtoPublish: 'build'
+            ArtifactName: 'React-drop'
+            publishLocation: 'Container'
+          displayName: 'Publish React Artifact'
 
 
 
