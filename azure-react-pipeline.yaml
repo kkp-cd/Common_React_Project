@@ -57,9 +57,9 @@ stages:
         - task: PublishBuildArtifacts@1
            inputs:
              PathtoPublish: 'build'
-             ArtifactName: 'backend-drop'
+             ArtifactName: 'React-drop'
              publishLocation: 'Container'
-           displayName: 'Publish Backend Artifact'
+           displayName: 'Publish React Artifact'
 
 
 
