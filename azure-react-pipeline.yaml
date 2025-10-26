@@ -54,6 +54,15 @@ stages:
             pollingTimeoutSec: '300'
           displayName: 'Publish SonarCloud results'
 
+        - task: PublishBuildArtifacts@1
+           inputs:
+             PathtoPublish: 'build'
+             ArtifactName: 'backend-drop'
+             publishLocation: 'Container'
+           displayName: 'Publish Backend Artifact'
+
+
+
 # Stage 2: Build & Push Docker Image
   - stage: Containerize
     displayName: 'Build and Push Docker Image'
